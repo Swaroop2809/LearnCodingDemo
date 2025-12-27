@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - HashCipher</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">HashCipher</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <button class="btn btn-outline" onclick="logout()">Logout</button>
+  </nav>
+
+  <section class="courses-section" style="padding-top: 3rem;">
+    <h1 class="section-title">All Courses</h1>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-image">
+          <img src="../images/card1-user.png" alt="Python">
+        </div>
+        <div class="course-info">
+          <span class="course-tag">Beginner Friendly</span>
+          <h3>Python Programming</h3>
+          <p>Master Python from basics to advanced. Build real-world projects and automation scripts.</p>
+          <div class="course-meta">
+            <span>📚 40+ Lessons</span>
+            <span>⏱️ 30 Hours</span>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="enrollCourse('Python Programming')">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-image">
+          <img src="../images/card1-user.png" alt="Web Dev">
+        </div>
+        <div class="course-info">
+          <span class="course-tag">Most Popular</span>
+          <h3>Web Development</h3>
+          <p>Build modern websites with HTML, CSS, JavaScript. Learn responsive design and frameworks.</p>
+          <div class="course-meta">
+            <span>📚 50+ Lessons</span>
+            <span>⏱️ 40 Hours</span>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="enrollCourse('Web Development')">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-image">
+          <img src="../images/card1-user.png" alt="Data Science">
+        </div>
+        <div class="course-info">
+          <span class="course-tag">High Demand</span>
+          <h3>Data Science</h3>
+          <p>Analyze data and build predictive models. Master pandas, numpy, and machine learning basics.</p>
+          <div class="course-meta">
+            <span>📚 45+ Lessons</span>
+            <span>⏱️ 38 Hours</span>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="enrollCourse('Data Science')">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-image">
+          <img src="../images/card1-user.png" alt="ML">
+        </div>
+        <div class="course-info">
+          <span class="course-tag">Advanced</span>
+          <h3>Machine Learning</h3>
+          <p>Create intelligent systems with AI. Learn neural networks, deep learning, and model deployment.</p>
+          <div class="course-meta">
+            <span>📚 55+ Lessons</span>
+            <span>⏱️ 50 Hours</span>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="enrollCourse('Machine Learning')">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-image">
+          <img src="../images/android-section.png" alt="Android">
+        </div>
+        <div class="course-info">
+          <span class="course-tag">Mobile Dev</span>
+          <h3>Android Development</h3>
+          <p>Create mobile apps from scratch. Learn Kotlin, Android Studio, and app deployment to Play Store.</p>
+          <div class="course-meta">
+            <span>📚 35+ Lessons</span>
+            <span>⏱️ 35 Hours</span>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="enrollCourse('Android Development')">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2024 HashCipher. All rights reserved.</p>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>
+    checkAuth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - HashCipher</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">HashCipher</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <button class="btn btn-outline" onclick="logout()">Logout</button>
+  </nav>
+
+  <section class="profile-section">
+    <div class="profile-card">
+      <div class="avatar" id="avatar">U</div>
+      <h2 style="text-align: center;" id="profileName">User Name</h2>
+      <p style="text-align: center; color: #64748b;" id="profileEmail">user@example.com</p>
+      
+      <form style="margin-top: 3rem;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="editName" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="editEmail" placeholder="Your email" disabled>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="Your phone number">
+        </div>
+        <div class="form-group">
+          <label>Grade/Class</label>
+          <input type="text" placeholder="Your grade">
+        </div>
+        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="updateProfile()">Update Profile</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="../js/script.js"></script>
+  <script>
+    const user = checkAuth();
+    if (user.name) {
+      document.getElementById('profileName').textContent = user.name;
+      document.getElementById('editName').value = user.name;
+      document.getElementById('avatar').textContent = user.name.charAt(0).toUpperCase();
+    }
+    if (user.email) {
+      document.getElementById('profileEmail').textContent = user.email;
+      document.getElementById('editEmail').value = user.email;
+    }
+
+    function updateProfile() {
+      const name = document.getElementById('editName').value;
+      const updatedUser = { ...user, name };
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      alert('Profile updated successfully!');
+      location.reload();
+    }
+  </script>
+</body>
+</html>

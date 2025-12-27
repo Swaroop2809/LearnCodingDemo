@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - HashCipher</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">HashCipher</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <button class="btn btn-outline" onclick="logout()">Logout</button>
+  </nav>
+
+  <section class="dashboard">
+    <h1>Welcome, <span id="userName">Student</span>! 👋</h1>
+    
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <h3>📚 Enrolled Courses</h3>
+        <p style="font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-top: 0.5rem;">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>⏱️ Learning Hours</h3>
+        <p style="font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-top: 0.5rem;">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>🏆 Certificates</h3>
+        <p style="font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-top: 0.5rem;">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>📈 Progress</h3>
+        <p style="font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-top: 0.5rem;">0%</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 3rem; margin-bottom: 2rem; font-size: 2rem;">My Courses</h2>
+    <div class="course-grid" id="enrolledCoursesContainer"></div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2024 HashCipher. All rights reserved.</p>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>
+    const user = checkAuth();
+    if (user.name) {
+      document.getElementById('userName').textContent = user.name;
+    }
+
+    const enrolledCourses = getEnrolledCourses();
+    const container = document.getElementById('enrolledCoursesContainer');
+    document.querySelector('.stat-card p').textContent = enrolledCourses.length;
+
+    if (enrolledCourses.length === 0) {
+      container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;"><p style="color: rgba(255, 255, 255, 0.6); font-size: 1.1rem;">No courses enrolled yet. Visit the <a href="courses.html" style="color: var(--primary); text-decoration: none;">Courses</a> page to enroll.</p></div>';
+    } else {
+      const courseImages = {
+        'Python Programming': '../images/card1-user.png',
+        'Web Development': '../images/card1-user.png',
+        'Data Science': '../images/card1-user.png',
+        'Machine Learning': '../images/card1-user.png',
+        'Android Development': '../images/android-section.png'
+      };
+      enrolledCourses.forEach(course => {
+        container.innerHTML += `
+          <div class="course-card">
+            <div class="course-image">
+              <img src="${courseImages[course] || '../images/card1-user.png'}" alt="${course}">
+            </div>
+            <div class="course-info">
+              <h3>${course}</h3>
+              <div style="background: rgba(255, 255, 255, 0.1); height: 10px; border-radius: 5px; margin: 1rem 0;">
+                <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); height: 100%; width: 30%; border-radius: 5px;"></div>
+              </div>
+              <p style="color: rgba(255, 255, 255, 0.6);">30% Complete</p>
+              <button class="btn btn-primary" style="width: 100%;">Continue Learning</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>
